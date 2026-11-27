@@ -39,13 +39,26 @@ const markers: Markers = [
   }
 ];
 
-// eslint-disable-next-line
 function GeoLocationCenter() {
 
   const location = useGeoLocation();
   const map = useMap();
 
-  if ( !location.error && location.loaded ){
+  if ( location.coordinates && location.loaded ){
+
+    const center: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)];
+    map.setView(center, map.getZoom());
+
+  }
+
+  return null;
+}
+
+function GeoLocationMapper({ location }) {
+
+  const map = useMap();
+
+  if ( location.coordinates && location.loaded ){
 
     const center: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)];
     map.setView(center, map.getZoom());
@@ -142,12 +155,13 @@ const geoJSON: GeoJSON.GeoJSON = {
 }
 
 // Based on: https://codesandbox.io/p/sandbox/react-leaflet-with-marker-cluster-8kb8b0
-export default function Map() {
+export default function Map({ location }) {
 
   // Todo: Create (inclusive) map synopsis: "Create a 2-4 sentence summary describing what is in the map and what users can expect. This allows users to decide if they want to continue reading. It’s like a first glance at a visual map."
 
   const center: [number, number] = [40.0771287, 22.4104453];
   // const currentCenter: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)]; // as LatLngTuple
+  const readyToCenter = location.coordinates && location.loaded;
 
   return (
     <MapContainer center={center} zoom={13}>
@@ -156,6 +170,7 @@ export default function Map() {
       {/* <TileLayer { ...gmapsTiles }/> */}
 
       {/* <GeoLocationCenter /> */}
+      { readyToCenter && <GeoLocationMapper location={location} />}
 
       <GeoJSON
         // pointToLayer={(feature, latlng) => {

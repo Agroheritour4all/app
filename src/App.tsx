@@ -2,8 +2,43 @@
 import attribution from "./assets/detour-EE.small.png"
 import './App.css'
 import MainMap from "./MainMap"
+import { useState, useCallback } from "react";
+import { type Location } from "./useGeoLocation";
 
 function App() {
+
+  const [location, setLocation] = useState<Location>({
+    loaded: false,
+    coordinates: null,
+    error: null
+  });
+
+  function getLocation() {
+
+    const onSuccess = (location) => {
+      setLocation({
+        error: null,
+        loaded: true,
+        coordinates: {
+          lat: location.coords.latitude,
+          lng: location.coords.longitude,
+        },
+      });
+    };
+
+    const onError = (error) => {
+      setLocation({
+        ...location,
+        loaded: true,
+        error: {
+          code: error.code,
+          message: error.message,
+        },
+      });
+    };
+
+    navigator.geolocation.getCurrentPosition(onSuccess, onError);
+  }
 
   return (
     <>
@@ -17,7 +52,11 @@ function App() {
         </div>
 
         <div id="map-container">
-          <MainMap />
+          <MainMap location={location} />
+        </div>
+
+        <div id="location">
+          <button onClick={getLocation}>Get Current Location</button>
         </div>
 
         <div id="attribution">

@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 
-interface Location {
+export interface Location {
   loaded: boolean,
-  coordinates: { lat: string, lng: string },
+  coordinates: null | { lat: string, lng: string },
   error: null | { code: number, message: string }
 }
 
