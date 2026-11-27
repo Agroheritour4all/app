@@ -9,6 +9,11 @@
 
 }
 
+/* DEBUGGING */
+.hero, #map-container, #attribution {
+  /* outline: 2px solid red; */
+}
+
 /* UPPER */
 
 .hero h1 {
