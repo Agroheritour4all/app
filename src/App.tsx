@@ -4,6 +4,7 @@ import './App.css'
 import MainMap from "./MainMap"
 import { useState, useCallback } from "react";
 import { type Location } from "./useGeoLocation";
+import { Toaster } from "@/components/ui/toast";
 
 function App() {
 
