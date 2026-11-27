@@ -17,7 +17,7 @@ const useGeoLocation = () => {
 
   const onSuccess = (location) => {
     setLocation({
-      ...location,
+      error: null,
       loaded: true,
       coordinates: {
         lat: location.coords.latitude,

@@ -1,17 +1,12 @@
 #app {
-
   display: flex;
   flex-direction: column;
   height: 100vh;
-
-  @media (max-width: 1024px) {
-  }
-
 }
 
 /* DEBUGGING */
-.hero, #map-container, #attribution {
-  /* outline: 2px solid red; */
+.hero, #map-container, #attribution, #location {
+  /* outline: 1px solid white; */
 }
 
 /* UPPER */
@@ -25,16 +20,32 @@
 
 #map-container {
   flex-grow: 1;
-  padding: 1rem 2rem 2rem 2rem;
+  padding: 1rem 2rem;
 }
 
 .leaflet-container {
-  box-shadow: 0 0 32px #00000088;
+  box-shadow: 0 0 32px #0088;
+}
+
+#location button {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  background-color: skyblue;
+  color: black;
+  border-radius: 2rem;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#location button:hover {
+  background-color: #09ceea;
 }
 
 /* LOWER */
 
 #attribution {
+  padding-top: 1rem;
   height: 8vh;
   padding-bottom: 0.5rem;
 }
