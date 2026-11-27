@@ -4,7 +4,8 @@ import './index.css'
 import App from './App.tsx'
 
 // PWA (Manual) ❌ DISABLED
-if ( 'serviceWorker' in navigator) {
+// eslint-disable-next-line
+if ( false && 'serviceWorker' in navigator) {
 
   console.log("Service Worker available");
 

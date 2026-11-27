@@ -1,15 +1,23 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+
+interface Location {
+  loaded: boolean,
+  coordinates: { lat: string, lng: string },
+  error: null | { code: number, message: string }
+}
 
 // Source: https://raw.githubusercontent.com/codegeous/react-component-depot/refs/heads/master/src/hooks/useGeoLocation.js
 const useGeoLocation = () => {
-  const [location, setLocation] = useState({
+
+  const [location, setLocation] = useState<Location>({
     loaded: false,
     coordinates: { lat: "", lng: "" },
-    // error: { code: "", message: "" }
+    error: null
   });
 
   const onSuccess = (location) => {
     setLocation({
+      ...location,
       loaded: true,
       coordinates: {
         lat: location.coords.latitude,
@@ -18,16 +26,16 @@ const useGeoLocation = () => {
     });
   };
 
-  const onError = (error) => {
+  const onError = useCallback((error) => {
     setLocation({
+      ...location,
       loaded: true,
-      // @ts-expect-error (TODO: Fix types)
       error: {
         code: error.code,
         message: error.message,
       },
     });
-  };
+  }, [location]);
 
   useEffect(() => {
     if (!("geolocation" in navigator)) {
@@ -39,7 +47,7 @@ const useGeoLocation = () => {
     }
 
     navigator.geolocation.getCurrentPosition(onSuccess, onError);
-  }, []);
+  }, [onError]);
 
   return location;
 };

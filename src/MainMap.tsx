@@ -44,8 +44,13 @@ function GeoLocationCenter() {
 
   const location = useGeoLocation();
   const map = useMap();
-  const center: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)];
-  map.setView(center, map.getZoom());
+
+  if ( !location.error && location.loaded ){
+
+    const center: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)];
+    map.setView(center, map.getZoom());
+
+  }
 
   return null;
 }
