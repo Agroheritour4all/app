@@ -2,11 +2,13 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import About from "./About.tsx"
 import './i18n';
+import { BrowserRouter, Routes, Route } from "react-router";
 
 // PWA (Manual) ❌ DISABLED
 // eslint-disable-next-line
-if ( false && 'serviceWorker' in navigator) {
+if (false && 'serviceWorker' in navigator) {
 
   console.log("Service Worker available");
 
@@ -27,6 +29,11 @@ if ( false && 'serviceWorker' in navigator) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter>
+      <Routes>
+         <Route path="/" element={<App />} />
+         <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>
 )
