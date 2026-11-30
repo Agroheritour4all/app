@@ -4,6 +4,7 @@ import './App.css'
 import MainMap from "./MainMap"
 import { useState } from "react";
 import { type Location } from "./useGeoLocation";
+import { useTranslation } from 'react-i18next';
 
 function App() {
 
@@ -12,6 +13,8 @@ function App() {
     coordinates: null,
     error: null
   });
+
+  const { t } = useTranslation();
 
   function getLocation() {
 
@@ -47,6 +50,8 @@ function App() {
     <>
 
       <section id="app">
+
+        {/* <h1>{t('welcome')}</h1> */}
 
         {/* LOGO */}
         <div className="hero">
