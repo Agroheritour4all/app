@@ -5,12 +5,14 @@ import { initReactI18next } from 'react-i18next';
 const resources = {
   en: {
     translation: {
-      welcome: 'Welcome to React and react-i18next'
+      welcome: 'Welcome to React and react-i18next',
+      get_location: "Get Current Location"
     }
   },
-  fr: {
+  el: {
     translation: {
-      welcome: 'Bienvenue à React et react-i18next'
+      welcome: 'Bienvenue à React et react-i18next',
+      get_location: "Εύρεση της τοποθεσίας μου"
     }
   }
 };
@@ -19,7 +21,7 @@ i18n
   .use(initReactI18next) // passes i18n down to react-i18next
   .init({
     resources,
-    lng: 'en', // if you're using a language detector, do not define lng
+    lng: 'el', // if you're using a language detector, do not define lng
     interpolation: {
       // React escapes what it renders; escape t() output yourself
       // before dangerouslySetInnerHTML

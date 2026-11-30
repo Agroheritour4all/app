@@ -245,3 +245,7 @@ h2 {
     @apply bg-background text-foreground;}
   html {
     @apply font-sans;}}
+
+.debug {
+  outline: 2px solid orange;  
+}

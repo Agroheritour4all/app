@@ -5,6 +5,7 @@ import MainMap from "./MainMap"
 import { useState } from "react";
 import { type Location } from "./useGeoLocation";
 import { useTranslation } from 'react-i18next';
+import i18next from 'i18next';
 
 function App() {
 
@@ -14,7 +15,9 @@ function App() {
     error: null
   });
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const currentLanguage = i18next.resolvedLanguage;
 
   function getLocation() {
 
@@ -46,12 +49,14 @@ function App() {
     navigator.geolocation.getCurrentPosition(onSuccess, onError);
   }
 
+  function changeLanguage() {
+    i18n.changeLanguage(currentLanguage === "el" ? "en" : "el");
+  }
+
   return (
     <>
 
       <section id="app">
-
-        {/* <h1>{t('welcome')}</h1> */}
 
         {/* LOGO */}
         <div className="hero">
@@ -64,7 +69,8 @@ function App() {
         </div>
 
         <div id="location">
-          <button onClick={getLocation}>Get Current Location</button>
+          <button id="get-location" onClick={getLocation}>{t('get_location')}</button>
+          <button id="lang-switcher" onClick={changeLanguage}>{currentLanguage === "el" ? "English" : "Ελληνικά"}</button>
         </div>
 
         <div id="attribution">
