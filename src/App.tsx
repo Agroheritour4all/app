@@ -2,9 +2,8 @@
 import attribution from "./assets/detour-EE.small.png"
 import './App.css'
 import MainMap from "./MainMap"
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { type Location } from "./useGeoLocation";
-import { Toaster } from "@/components/ui/toast";
 
 function App() {
 
@@ -28,6 +27,9 @@ function App() {
     };
 
     const onError = (error) => {
+
+      alert("Somethings went wrong! Please give location permissions for the app to function.")
+
       setLocation({
         ...location,
         loaded: true,
