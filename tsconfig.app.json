@@ -20,21 +20,22 @@
     "noEmit": true,
     "jsx": "react-jsx",
     /* Linting */
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "noImplicitAny": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
       "@/*": [
-        "./src/*"
+        "./*",
+      ],
+      "cn": [
+        "./lib/utils.ts"
       ]
-    }
+    },
   },
   "include": [
-    "src",
-    "public/serviceWorker.js"
-  ]
+    "src"
+  ],
 }
