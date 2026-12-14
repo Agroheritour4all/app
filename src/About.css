@@ -3,3 +3,10 @@
   flex-direction: column;
   height: 100vh;
 }
+
+#about main {
+  background: white;
+  color: black;
+  margin-top: 1.5rem;
+  border-radius: 2rem;
+}

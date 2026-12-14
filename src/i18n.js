@@ -5,12 +5,16 @@ import { initReactI18next } from 'react-i18next';
 const resources = {
   en: {
     translation: {
+      home: "Home",
+      about: "About",
       welcome: 'Welcome to React and react-i18next',
       get_location: "Get Current Location"
     }
   },
   el: {
     translation: {
+      home: "Αρχική",
+      about: "Ποιοι είμαστε",
       welcome: 'Bienvenue à React et react-i18next',
       get_location: "Εύρεση της τοποθεσίας μου"
     }

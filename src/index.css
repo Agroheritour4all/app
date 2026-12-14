@@ -133,7 +133,7 @@ h1,
 h2 {
   font-family: var(--heading);
   font-weight: 500;
-  color: var(--text-h);
+  /* color: var(--text-h); */
 }
 
 h1 {
@@ -156,6 +156,18 @@ h2 {
   @media (width <= 1024px) {
     font-size: 20px;
   }
+}
+
+/* DEBUGGING */
+main, .hero, #map-container, #attribution, #location {
+  /* outline: 1px solid white; */
+}
+
+/* MIDDLE */
+
+main {
+  flex-grow: 1;
+  padding: 1rem 2rem;
 }
 
 @theme inline {
@@ -245,4 +257,16 @@ h2 {
 
 .debug {
   outline: 2px solid orange;  
+}
+
+@layer utilities {
+  .btn {
+    @apply bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-full cursor-pointer
+  }
+  .btn-white {
+    @apply bg-white hover:bg-gray-400 font-bold py-3 px-4 rounded-full cursor-pointer
+  }
+  .btn-white-sm {
+    @apply bg-white hover:bg-gray-400 font-bold py-1 px-6 rounded-full cursor-pointer
+  }
 }

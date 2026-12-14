@@ -1,11 +1,13 @@
 // import logo from "./assets/AgroLogo.small.png"
-import attribution from "./assets/detour-EE.small.png"
 import './App.css'
 import MainMap from "./MainMap"
 import { useState } from "react";
 import { type Location } from "./useGeoLocation";
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next';
+import Header from "./partials/Header";
+import Nav from "./partials/Nav";
+import Footer from "./partials/Footer";
 
 function App() {
 
@@ -15,9 +17,7 @@ function App() {
     error: null
   });
 
-  const { t, i18n } = useTranslation();
-
-  const currentLanguage = i18next.resolvedLanguage;
+  const { t } = useTranslation();
 
   function getLocation() {
 
@@ -49,39 +49,26 @@ function App() {
     navigator.geolocation.getCurrentPosition(onSuccess, onError);
   }
 
-  function changeLanguage() {
-    i18n.changeLanguage(currentLanguage === "el" ? "en" : "el");
-  }
-
   return (
     <>
 
       <section id="app">
 
-        {/* LOGO */}
-        <div className="hero">
-          <h1>Agroheritour4All</h1>
-          {/* <img src={logo} /> */}
-        </div>
+        <Header />
+        <Nav />
 
-        <nav>
-          <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">About</button>
-        </nav>
-
-        <div id="map-container">
+        <main>
+          {/* MAP */}
           <MainMap location={location} />
-        </div>
+        </main>
 
+        {/* CONTROLS */}
         <div id="location">
-          <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-full" id="get-location" onClick={getLocation}>{t('get_location')}</button>
-          <button className="bg-blue-500 hover:bg-blue-700 font-bold py-3 px-4 rounded-full" id="lang-switcher" onClick={changeLanguage}>{currentLanguage === "el" ? "English" : "Ελληνικά"}</button>
+          <button className="btn" id="get-location" onClick={getLocation}>{t('get_location')}</button>
         </div>
 
-        <div id="attribution">
-          <a target='_blank' href="https://detour-eu-project.eu/">
-            <img src={attribution} alt="" height="100%" />
-          </a>
-        </div>
+        <Footer />
+
       </section>
     </>
   )
