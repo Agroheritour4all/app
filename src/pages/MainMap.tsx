@@ -2,7 +2,7 @@ import "./MainMap.css";
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, Popup, useMap, GeoJSON } from "react-leaflet";
 // import MarkerClusterGroup from "react-leaflet-cluster";
-import useGeoLocation from "./useGeoLocation";
+import useGeoLocation from "../useGeoLocation";
 import {
   CircleMarker,
   Icon,
@@ -10,7 +10,7 @@ import {
   // point, 
   type LatLngTuple
 } from "leaflet";
-import markerIcon from "./assets/marker-icon.png";
+import markerIcon from "../assets/marker-icon.png";
 
 // create custom icon
 const customIcon = new Icon({

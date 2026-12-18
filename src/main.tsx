@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import About from "./About.tsx"
+import About from "./pages/About.tsx"
 import './i18n';
 import { BrowserRouter, Routes, Route } from "react-router";
 

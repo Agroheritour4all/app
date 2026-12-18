@@ -1,6 +1,6 @@
 // import logo from "./assets/AgroLogo.small.png"
 import './App.css'
-import MainMap from "./MainMap"
+import MainMap from "./pages/MainMap"
 import { useState } from "react";
 import { type Location } from "./useGeoLocation";
 import { useTranslation } from 'react-i18next';

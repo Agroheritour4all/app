@@ -1,8 +1,8 @@
 import "./About.css";
-import Footer from "./partials/Footer";
-import Header from "./partials/Header";
-import Nav from "./partials/Nav";
-import logo from "../src/assets/detour-EE.png"
+import Footer from "../partials/Footer";
+import Header from "../partials/Header";
+import Nav from "../partials/Nav";
+import logo from "../assets/detour-EE.png"
 
 export default function About() {
   return (
