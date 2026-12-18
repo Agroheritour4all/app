@@ -8,7 +8,14 @@ const resources = {
       home: "Home",
       about: "About",
       welcome: 'Welcome to React and react-i18next',
-      get_location: "Get Current Location"
+      get_location: "Get Current Location",
+      pages: {
+        about: {
+          title: "Agroheritour4all Olympus",
+          content: "Through participatory planning initiatives, the Agroheritour4all Olympus project aims to promote digital transformation, green transition and inclusion, with a focus on holistic sustainable tourism in the broader Olympus region.",
+          partners: "Partners",
+        }
+      }
     }
   },
   el: {
@@ -16,7 +23,14 @@ const resources = {
       home: "Αρχική",
       about: "Ποιοι είμαστε",
       welcome: 'Bienvenue à React et react-i18next',
-      get_location: "Εύρεση της τοποθεσίας μου"
+      get_location: "Εύρεση της τοποθεσίας μου",
+      pages: {
+        about: {
+          title: "Agroheritour4all Olympus",
+          content: "Μέσα από δράσεις συμμετοχικού σχεδιασμού, το έργο Agroheritour4all Olympus επιχειρεί να προωθήσει την ψηφιακή αναβάθμιση, την πράσινη μετάβαση και τη συμπερίληψη με γνώμονα τον ολιστικά βιώσιμο τουρισμό στην περιοχή του Ολύμπου.",
+          partners: "Εταίροι",
+        }
+      }
     }
   }
 };

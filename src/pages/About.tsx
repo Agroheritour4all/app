@@ -3,32 +3,55 @@ import Footer from "../partials/Footer";
 import Header from "../partials/Header";
 import Nav from "../partials/Nav";
 import logo from "../assets/detour-EE.png"
+import { useTranslation } from "react-i18next";
+
+const spaces = <>&nbsp;/&nbsp;</>
 
 export default function About() {
+
+  const { t } = useTranslation();
+
   return (
     <section id="about">
 
       <Header />
       <Nav />
 
-      <main className="flex flex-col shadow-2xl shadow-black">
+      <main className="flex flex-col shadow-2xl shadow-black justify-between">
 
-        <h1 className="mb-12! font-thin!">DETOUR</h1>
+        <section>
+
+          <h1 className="mb-12! font-thin!">{t('pages.about.title')}</h1>
+          <div>
+            <p className="text-left mb-4">{t('pages.about.content')}</p>
+          </div>
+
+        </section>
+
+        {/* <img src={logo} width="320px" className="mb-8 m-auto" /> */}
 
         <div>
-
-          <img src={logo} width="320px" className="mb-8 m-auto" />
-
-          <p className="text-left mb-4">Ανάπτυξη ανθεκτικών τουριστικών οικοσυστημάτων κατα μήκος Μεσογειακών πεζοπορικών διαδρομών στην Ελλάδα, Βουλγαρία, Ιταλία και Τουρκία</p>
-
-          <p className="text-left mb-4">Με προϋπολογισμό €2 εκ. και μια διάρκεια 3 χρόνων
-            (2024-2027), το έργο DETOUR επενδύει στην ανάπτυξη
-            των ΜΜΕ και τη βελτίωση των τουριστικών τους παροχών
-            κατά μήκος και σε εγγύτητα ιστορικών πεζοπορικών
-            διαδρομών της Μεσογείου.</p>
-
-          <p className="text-left mb-4">DETOUR είναι ένα έργο που χρηματοδοτείται από την Ευρωπαϊκή Ένωση. Οι απόψεις που εκφράζονται ανήκουν αποκλειστικά στους συγγραφείς και δεν αντικατοπτρίζουν απαραίτητα εκείνες της Ευρωπαϊκής Ένωσης ή του Ευρωπαϊκού Συμβουλίου Καινοτομίας και Εκτελεστικού Οργανισμού για τις ΜΜΕ (EISMEA). Ούτε η Ευρωπαϊκή Ένωση ούτε η αναθέτουσα αρχή μπορούν να θεωρηθούν υπεύθυνες για αυτές.</p>
-
+          <h2>{t('pages.about.partners')}</h2>
+          <a
+            className="link"
+            href="https://www.petassostravel.com"
+            target="_blank">
+            Petassos Travel
+          </a>
+          {spaces}
+          <a
+            className="link"
+            href="https://www.open-mountain.com/"
+            target="_blank">
+            Open Mountain
+          </a>
+          {spaces}
+          <a
+            className="link"
+            href="https://www.voiwines.gr/"
+            target="_blank">
+            Voi Wines
+          </a>
         </div>
 
       </main>

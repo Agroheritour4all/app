@@ -269,4 +269,7 @@ main {
   .btn-white-sm {
     @apply bg-white hover:bg-gray-400 font-bold py-1 px-6 rounded-full cursor-pointer
   }
+  .link {
+    @apply underline font-medium text-green-800;
+  }
 }
