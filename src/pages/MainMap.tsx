@@ -44,7 +44,7 @@ function GeoLocationCenter() {
   const location = useGeoLocation();
   const map = useMap();
 
-  if ( location.coordinates && location.loaded ){
+  if (location.coordinates && location.loaded) {
 
     const center: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)];
     map.setView(center, map.getZoom());
@@ -58,7 +58,7 @@ function GeoLocationMapper({ location }) {
 
   const map = useMap();
 
-  if ( location.coordinates && location.loaded ){
+  if (location.coordinates && location.loaded) {
 
     const center: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)];
     map.setView(center, map.getZoom());
@@ -127,7 +127,10 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "popupMsg": "Pop-up message for Point 1",
-        "Point 1": "Value for Point 1"
+        "Point 1": "Value for Point 1",
+        "audio": [
+          "/assets/audio/audio-interest-demo.mp3"
+        ]
       },
       "geometry": {
         "type": "Point",
@@ -141,7 +144,10 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "popupMsg": "Pop-up message for Point 2",
-        "Point 2": "Value for Point 2"
+        "Point 2": "Value for Point 2",
+        "audio": [
+          "/assets/audio/audio-interest-demo.mp3"
+        ]
       },
       "geometry": {
         "type": "Point",
@@ -163,6 +169,8 @@ export default function Map({ location }) {
   // const currentCenter: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)]; // as LatLngTuple
   const readyToCenter = location.coordinates && location.loaded;
 
+  let currentAudio: null | HTMLAudioElement = null;
+
   return (
     <MapContainer center={center} zoom={13}>
 
@@ -170,7 +178,7 @@ export default function Map({ location }) {
       {/* <TileLayer { ...gmapsTiles }/> */}
 
       {/* <GeoLocationCenter /> */}
-      { readyToCenter && <GeoLocationMapper location={location} />}
+      {readyToCenter && <GeoLocationMapper location={location} />}
 
       <GeoJSON
         // pointToLayer={(feature, latlng) => {
@@ -178,7 +186,29 @@ export default function Map({ location }) {
         //   return new CircleMarker(latlng, circleMarkerOptions);
         // }}
         onEachFeature={(feature, layer) => {
+
           const { popupMsg } = feature.properties;
+
+          layer.on({
+            click: function (e) {
+
+              const audioURL: string = feature.properties.audio[0];
+
+              if (!audioURL) {
+                return false;
+              }
+
+              if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+              }
+
+              currentAudio = new Audio(audioURL);
+
+              currentAudio.play().catch(console.error);
+            }
+          });
+
           if (popupMsg) {
             layer.bindPopup(popupMsg);
           }
