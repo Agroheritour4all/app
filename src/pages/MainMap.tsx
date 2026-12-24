@@ -85,8 +85,8 @@ const gmapsTiles = {
   // url: "http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", // Regular
 }
 
-const centerCoords: [number, number] = [39.90203, 22.54849];
-const zoomLevel = 17;
+const centerCoords: [number, number] = [39.9026,22.5508];
+const zoomLevel = 16;
 
 // Based on: https://codesandbox.io/p/sandbox/react-leaflet-with-marker-cluster-8kb8b0
 export default function Map({ location }) {
