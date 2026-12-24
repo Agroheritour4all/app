@@ -96,9 +96,9 @@ export default function Map({ location }) {
   // const currentCenter: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)]; // as LatLngTuple
   const readyToCenter = location.coordinates && location.loaded;
 
-  let currentAudio: null | HTMLAudioElement = null;
-
   const handleFeature = useCallback(function handleFeatureFn(feature, layer) {
+
+    let currentAudio: null | HTMLAudioElement = null;
 
     const { popupMsg } = feature.properties;
 
