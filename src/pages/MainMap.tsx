@@ -11,6 +11,7 @@ import {
   type LatLngTuple
 } from "leaflet";
 import markerIcon from "../assets/marker-icon.png";
+import geoJSON from "../data/data";
 
 // create custom icon
 const customIcon = new Icon({
@@ -81,83 +82,6 @@ const gmapsTiles = {
   url: "http://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}", // Terrain
   // url: "http://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}", // Satellite
   // url: "http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", // Regular
-}
-
-const geoJSON: GeoJSON.GeoJSON = {
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {},
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            22.4141638,
-            40.0676205
-          ],
-          [
-            22.4100825,
-            40.0722013
-          ],
-          [
-            22.4104453,
-            40.0771287
-          ],
-          [
-            22.4086314,
-            40.0811884
-          ],
-          [
-            22.4041873,
-            40.0834784
-          ],
-          [
-            22.3995618,
-            40.086254
-          ],
-          [
-            22.3992444,
-            40.0894805
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "popupMsg": "Pop-up message for Point 1",
-        "Point 1": "Value for Point 1",
-        "audio": [
-          "/assets/audio/audio-interest-demo.mp3"
-        ]
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          22.4139824,
-          40.0677246
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "popupMsg": "Pop-up message for Point 2",
-        "Point 2": "Value for Point 2",
-        "audio": [
-          "/assets/audio/audio-interest-demo.mp3"
-        ]
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          22.3991084,
-          40.0895498
-        ]
-      }
-    }
-  ]
 }
 
 // Based on: https://codesandbox.io/p/sandbox/react-leaflet-with-marker-cluster-8kb8b0
