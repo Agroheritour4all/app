@@ -12,6 +12,7 @@ import {
 } from "leaflet";
 import markerIcon from "../assets/marker-icon.png";
 import geoJSON from "../data/data";
+import { useCallback } from "react";
 
 // create custom icon
 const customIcon = new Icon({
@@ -95,6 +96,43 @@ export default function Map({ location }) {
 
   let currentAudio: null | HTMLAudioElement = null;
 
+  const handleFeature = useCallback(function handleFeatureFn(feature, layer) {
+
+    const { popupMsg } = feature.properties;
+
+    layer.on({
+      click: function (e) {
+
+        const audioURL: string = feature.properties.audio[0];
+
+        if (!audioURL) {
+          return false;
+        }
+
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        }
+
+        currentAudio = new Audio(audioURL);
+
+        currentAudio.play().catch(console.error);
+      }
+    });
+
+    if (popupMsg) {
+      layer.bindPopup(popupMsg);
+    }
+
+  }, []);
+
+  const handlePointToLayer = useCallback(function handlePointToLayerFn(feature, latlng) {
+
+    const circleMarkerOptions = { radius: 10, color: "black", fillColor: "orange" };
+    return new CircleMarker(latlng, circleMarkerOptions);
+
+  }, []);
+
   return (
     <MapContainer center={center} zoom={13}>
 
@@ -105,39 +143,8 @@ export default function Map({ location }) {
       {readyToCenter && <GeoLocationMapper location={location} />}
 
       <GeoJSON
-        // pointToLayer={(feature, latlng) => {
-        //   const circleMarkerOptions = { radius: 10, color: "black", fillColor: "orange" };
-        //   return new CircleMarker(latlng, circleMarkerOptions);
-        // }}
-        onEachFeature={(feature, layer) => {
-
-          const { popupMsg } = feature.properties;
-
-          layer.on({
-            click: function (e) {
-
-              const audioURL: string = feature.properties.audio[0];
-
-              if (!audioURL) {
-                return false;
-              }
-
-              if (currentAudio) {
-                currentAudio.pause();
-                currentAudio.currentTime = 0;
-              }
-
-              currentAudio = new Audio(audioURL);
-
-              currentAudio.play().catch(console.error);
-            }
-          });
-
-          if (popupMsg) {
-            layer.bindPopup(popupMsg);
-          }
-
-        }}
+        // pointToLayer={handlePointToLayer}
+        onEachFeature={handleFeature}
         data={geoJSON} />
 
       {markers.map((marker) => (
