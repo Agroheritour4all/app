@@ -40,46 +40,16 @@ const geoJSON: GeoJSON.GeoJSON = {
         ]
       }
     },
-    {
-      "type": "Feature",
-      "properties": {
-        "popupMsg": "Pop-up message for Point 1",
-        "Point 1": "Value for Point 1",
-        "audio": [
-          "/assets/audio/audio-interest-demo.mp3"
-        ]
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          22.4139824,
-          40.0677246
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "popupMsg": "Pop-up message for Point 2",
-        "Point 2": "Value for Point 2",
-        "audio": [
-          "/assets/audio/audio-interest-demo.mp3"
-        ]
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          22.3991084,
-          40.0895498
-        ]
-      }
-    },
     // ChatGPT-based POIs
     {
       "type": "Feature",
       "properties": {
         "name": "Central square",
-        "name_el": "Κεντρική Πλατεία Ραψάνης",
+        "popupMsg": "Κεντρική Πλατεία Ραψάνης",
+        "Point 2": "Value for Point 2",
+        "audio": [
+          "/assets/audio/audio-interest-demo.mp3"
+        ],
         "confidence": "approximate",
         "note": "Village-centre reference coordinate; the exact square pin is not independently verified.",
         "maps_query": "Central Square Rapsani Greece",
@@ -98,7 +68,11 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Library of Rapsani",
-        "name_el": "Δημοτική Βιβλιοθήκη Ραψάνης",
+        "popupMsg": "Δημοτική Βιβλιοθήκη Ραψάνης",
+        "Point 1": "Value for Point 1",
+        "audio": [
+          "/assets/audio/audio-interest-demo.mp3"
+        ],
         "confidence": "approximate",
         "note": "Located in the former community building on the central square; shares the square's provisional coordinate.",
         "maps_query": "Municipal Library Rapsani Greece",
@@ -117,7 +91,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Fountain (central square)",
-        "name_el": "Βρύση Κεντρικής Πλατείας",
+        "popupMsg": "Βρύση Κεντρικής Πλατείας",
         "confidence": "low",
         "note": "The central square is documented as having a traditional fountain; exact fountain position not verified.",
         "maps_query": "Fountain Central Square Rapsani Greece",
@@ -136,7 +110,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Square of Itia",
-        "name_el": "Πλατεία Ιτιάς",
+        "popupMsg": "Πλατεία Ιτιάς",
         "confidence": "low",
         "note": "Estimated position east/uphill of the central square based on published walking descriptions; requires field/map-pin verification.",
         "maps_query": "Plateia Itias Rapsani Greece",
@@ -155,7 +129,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Resistance memorial",
-        "name_el": "Μνημείο Εθνικής Αντίστασης",
+        "popupMsg": "Μνημείο Εθνικής Αντίστασης",
         "confidence": "medium",
         "note": "Confirmed at Square of Itia; coordinate inherits the provisional square pin.",
         "maps_query": "Memorial National Resistance Square Itia Rapsani Greece",
@@ -174,7 +148,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Fountain and shrine",
-        "name_el": "Βρύση και προσκυνητάρι",
+        "popupMsg": "Βρύση και προσκυνητάρι",
         "confidence": "low",
         "note": "Exact fountain/shrine pair could not be uniquely identified from public map records; approximate upper-village placement only.",
         "maps_query": "Fountain shrine Rapsani Greece",
@@ -193,7 +167,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Ag. Athanasios",
-        "name_el": "Ιερός Ναός Αγίου Αθανασίου",
+        "popupMsg": "Ιερός Ναός Αγίου Αθανασίου",
         "confidence": "low",
         "note": "Church is confirmed in the upper part of Rapsani; coordinate is an estimated placement, not a verified church pin.",
         "maps_query": "Agios Athanasios Rapsani Larissa Greece",
@@ -212,7 +186,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Karagatsis statue",
-        "name_el": "Προτομή Μ. Καραγάτση",
+        "popupMsg": "Προτομή Μ. Καραγάτση",
         "confidence": "low",
         "note": "Bust is in the courtyard of Agios Athanasios; shares the provisional church coordinate.",
         "maps_query": "Karagatsis bust Agios Athanasios Rapsani",
@@ -231,7 +205,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Wine Museum",
-        "name_el": "Μουσείο Οίνου και Αμπέλου Ραψάνης",
+        "popupMsg": "Μουσείο Οίνου και Αμπέλου Ραψάνης",
         "confidence": "low",
         "note": "Museum is documented near the central square; this is a provisional nearby coordinate, not a verified entrance pin.",
         "maps_query": "Rapsani Wine and Vine Museum Greece",
@@ -250,7 +224,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "View of Kissavos",
-        "name_el": "Θέα προς Κίσσαβο",
+        "popupMsg": "Θέα προς Κίσσαβο",
         "confidence": "low",
         "note": "Local reporting identifies the Agios Athanasios viewpoint as the place from which Karagatsis admired the view; this is a viewpoint-area estimate.",
         "maps_query": "Viewpoint Kissavos Agios Athanasios Rapsani",
@@ -269,7 +243,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       "type": "Feature",
       "properties": {
         "name": "Fountain (unidentified)",
-        "name_el": "Βρύση (μη ταυτοποιημένη)",
+        "popupMsg": "Βρύση (μη ταυτοποιημένη)",
         "confidence": "low",
         "note": "Rapsani has numerous named fountains; the itinerary's final fountain cannot be distinguished from the name alone. Village-centre fallback coordinate.",
         "maps_query": "Fountain Rapsani Greece",
