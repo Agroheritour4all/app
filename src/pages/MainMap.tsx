@@ -86,7 +86,7 @@ const gmapsTiles = {
 }
 
 const centerCoords: [number, number] = [39.9026,22.5508];
-const zoomLevel = 16;
+const zoomLevel = 14;
 
 // Based on: https://codesandbox.io/p/sandbox/react-leaflet-with-marker-cluster-8kb8b0
 export default function Map({ location }) {

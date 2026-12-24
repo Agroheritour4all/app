@@ -50,6 +50,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "Fountain (central square)",
       "popupMsg": "Βρύση Κεντρικής Πλατείας",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "low",
       "note": "The central square is documented as having a traditional fountain; exact fountain position not verified.",
       "maps_query": "Fountain Central Square Rapsani Greece",
@@ -66,6 +69,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "Fountain (unidentified)",
       "popupMsg": "Βρύση (μη ταυτοποιημένη)",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "low",
       "note": "Rapsani has numerous named fountains; the itinerary's final fountain cannot be distinguished from the name alone. Village-centre fallback coordinate.",
       "maps_query": "Fountain Rapsani Greece",
@@ -122,6 +128,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "Wine Museum",
       "popupMsg": "Μουσείο Οίνου και Αμπέλου Ραψάνης",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "low",
       "note": "Museum is documented near the central square; this is a provisional nearby coordinate, not a verified entrance pin.",
       "maps_query": "Rapsani Wine and Vine Museum Greece",
@@ -138,6 +147,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "Resistance memorial",
       "popupMsg": "Μνημείο Εθνικής Αντίστασης",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "medium",
       "note": "Confirmed at Square of Itia; coordinate inherits the provisional square pin.",
       "maps_query": "Memorial National Resistance Square Itia Rapsani Greece",
@@ -154,6 +166,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "Square of Itia",
       "popupMsg": "Πλατεία Ιτιάς",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "low",
       "note": "Estimated position east/uphill of the central square based on published walking descriptions; requires field/map-pin verification.",
       "maps_query": "Plateia Itias Rapsani Greece",
@@ -162,10 +177,7 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     },
     "geometry": {
       "type": "Point",
-      "coordinates": [
-        22.55085,
-        39.90265
-      ]
+      "coordinates": itiaSquare
     }
   },
   {
@@ -173,6 +185,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "Fountain and shrine",
       "popupMsg": "Βρύση και προσκυνητάρι",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "low",
       "note": "Exact fountain/shrine pair could not be uniquely identified from public map records; approximate upper-village placement only.",
       "maps_query": "Fountain shrine Rapsani Greece",
@@ -189,6 +204,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "View of Kissavos",
       "popupMsg": "Θέα προς Κίσσαβο",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "low",
       "note": "Local reporting identifies the Agios Athanasios viewpoint as the place from which Karagatsis admired the view; this is a viewpoint-area estimate.",
       "maps_query": "Viewpoint Kissavos Agios Athanasios Rapsani",
@@ -205,6 +223,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "Ag. Athanasios",
       "popupMsg": "Ιερός Ναός Αγίου Αθανασίου",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "low",
       "note": "Church is confirmed in the upper part of Rapsani; coordinate is an estimated placement, not a verified church pin.",
       "maps_query": "Agios Athanasios Rapsani Larissa Greece",
@@ -221,6 +242,9 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
     "properties": {
       "name": "Karagatsis statue",
       "popupMsg": "Προτομή Μ. Καραγάτση",
+      "audio": [
+        "/assets/audio/audio-interest-demo.mp3"
+      ],
       "confidence": "low",
       "note": "Bust is in the courtyard of Agios Athanasios; shares the provisional church coordinate.",
       "maps_query": "Karagatsis bust Agios Athanasios Rapsani",
@@ -244,19 +268,7 @@ const geoJSON: GeoJSON.GeoJSON = {
       },
       "geometry": {
         "type": "LineString",
-        "coordinates": [
-          centralSquareSourceCoords,
-          unknownSourceCoords,
-          centralSquareCoords,
-          publicLibraryCoords,
-          wineMuseumCoords,
-          resistanceMonumentCoords,
-          itiaSquare,
-          sourceAndHolyCoords,
-          kisavosViewCoords,
-          saintAthanasiosCoords,
-          karagatsisCoords,
-        ]
+        "coordinates": POIs.map(p => p.geometry.coordinates),
       }
     },
     ...POIs,
