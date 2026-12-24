@@ -101,9 +101,10 @@ export default function Map({ location }) {
     const { popupMsg } = feature.properties;
 
     layer.on({
-      click: function (e) {
+      click: function (event) {
 
-        const audioURL: string = feature.properties.audio[0];
+        const { audio } = feature.properties;
+        const audioURL: string = audio ? audio[0] : null;
 
         if (!audioURL) {
           return false;
