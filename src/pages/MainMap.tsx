@@ -85,12 +85,14 @@ const gmapsTiles = {
   // url: "http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", // Regular
 }
 
+const centerCoords: [number, number] = [39.90203, 22.54849];
+const zoomLevel = 16;
+
 // Based on: https://codesandbox.io/p/sandbox/react-leaflet-with-marker-cluster-8kb8b0
 export default function Map({ location }) {
 
   // Todo: Create (inclusive) map synopsis: "Create a 2-4 sentence summary describing what is in the map and what users can expect. This allows users to decide if they want to continue reading. It’s like a first glance at a visual map."
 
-  const center: [number, number] = [40.0771287, 22.4104453];
   // const currentCenter: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)]; // as LatLngTuple
   const readyToCenter = location.coordinates && location.loaded;
 
@@ -135,7 +137,7 @@ export default function Map({ location }) {
   }, []);
 
   return (
-    <MapContainer center={center} zoom={13}>
+    <MapContainer center={centerCoords} zoom={zoomLevel}>
 
       <TileLayer {...osmTiles} />
       {/* <TileLayer { ...gmapsTiles }/> */}
