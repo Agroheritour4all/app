@@ -12,7 +12,7 @@ import {
 } from "leaflet";
 import markerIcon from "../assets/marker-icon.png";
 import geoJSON from "../data/data";
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 
 // create custom icon
 const customIcon = new Icon({
@@ -96,9 +96,9 @@ export default function Map({ location }) {
   // const currentCenter: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)]; // as LatLngTuple
   const readyToCenter = location.coordinates && location.loaded;
 
-  const handleFeature = useCallback(function handleFeatureFn(feature, layer) {
+  const currentAudio = useRef<null | HTMLAudioElement>(null);
 
-    let currentAudio: null | HTMLAudioElement = null;
+  const handleFeature = useCallback(function handleFeatureFn(feature, layer) {
 
     const { popupMsg } = feature.properties;
 
@@ -108,18 +108,18 @@ export default function Map({ location }) {
         const { audio } = feature.properties;
         const audioURL: string = audio ? audio[0] : null;
 
-        if (currentAudio) {
-          currentAudio.pause();
-          currentAudio.currentTime = 0;
+        if (currentAudio.current) {
+          currentAudio.current.pause();
+          currentAudio.current.currentTime = 0;
         }
 
         if (!audioURL) {
           return false;
         }
 
-        currentAudio = new Audio(audioURL);
+        currentAudio.current = new Audio(audioURL);
 
-        currentAudio.play().catch(console.error);
+        currentAudio.current.play().catch(console.error);
       }
     });
 
