@@ -9,7 +9,11 @@ const resources = {
       about: "About",
       welcome: 'Welcome to React and react-i18next',
       get_location: "Get Current Location",
-      guides: "Guides",
+      guides: [
+        { value: null, label: "Guides" },
+        { value: "krania", label: "Krania" },
+        { value: "rapsani", label: "Rapsani" },
+      ],
       pages: {
         about: {
           title: "Agroheritour4all Olympus",
@@ -25,7 +29,11 @@ const resources = {
       about: "Ποιοι είμαστε",
       welcome: 'Bienvenue à React et react-i18next',
       get_location: "Εύρεση της τοποθεσίας μου",
-      guides: "Διαδρομές",
+      guides: [
+        { value: null, label: "Διαδρομές" },
+        { value: "krania", label: "Κρανιά" },
+        { value: "rapsani", label: "Ραψάνη" },
+      ],
       pages: {
         about: {
           title: "Agroheritour4all Olympus",
