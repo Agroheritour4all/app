@@ -11,7 +11,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import i18next from 'i18next';
-import { useState, type ReactNode } from "react";
+import { useContext, useState, type ReactNode } from "react";
+import { Context } from "../App";
 
 type Selections = { label: ReactNode, value: string }[];
 
@@ -19,6 +20,7 @@ function SelectGuide() {
 
   const guides = i18next.t('guides', { returnObjects: true }) as Selections;
   const [selectedOption, setSelectedOption] = useState('rapsani');
+  const { dispatch } = useContext(Context);
 
   return (
     <Select
@@ -26,6 +28,7 @@ function SelectGuide() {
       value={selectedOption}
       onValueChange={(value) => {
         if (value) {
+          dispatch({ type: "SELECTED_GUIDE", value });
           setSelectedOption(value);
         }
       }}>

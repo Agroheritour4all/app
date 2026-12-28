@@ -1,6 +1,6 @@
 import "./MainMap.css";
 import "leaflet/dist/leaflet.css";
-import { MapContainer, TileLayer, Marker, Popup, useMap, GeoJSON } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap, GeoJSON, Rectangle } from "react-leaflet";
 // import MarkerClusterGroup from "react-leaflet-cluster";
 import useGeoLocation from "../useGeoLocation";
 import {
@@ -11,8 +11,9 @@ import {
   type LatLngTuple
 } from "leaflet";
 import markerIcon from "../assets/marker-icon.png";
-import geoJSON from "../data/data";
-import { useCallback, useRef } from "react";
+import { rapsaniGeoJSON, kraniaGeoJSON } from "../data/data";
+import { useCallback, useRef, useContext } from "react";
+import { Context } from "../App";
 
 // create custom icon
 const customIcon = new Icon({
@@ -85,7 +86,7 @@ const gmapsTiles = {
   // url: "http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", // Regular
 }
 
-const centerCoords: [number, number] = [39.9026,22.5508];
+const centerCoords: [number, number] = [39.9026, 22.5508];
 const zoomLevel = 14;
 
 // Based on: https://codesandbox.io/p/sandbox/react-leaflet-with-marker-cluster-8kb8b0
@@ -95,9 +96,9 @@ export default function Map({ location }) {
 
   // const currentCenter: LatLngTuple = [Number(location.coordinates.lat), Number(location.coordinates.lng)]; // as LatLngTuple
   const readyToCenter = location.coordinates && location.loaded;
-
   const currentAudio = useRef<null | HTMLAudioElement>(null);
-
+  const { state } = useContext(Context);
+  
   const handleFeature = useCallback(function handleFeatureFn(feature, layer) {
 
     const { popupMsg } = feature.properties;
@@ -145,10 +146,14 @@ export default function Map({ location }) {
       {/* <GeoLocationCenter /> */}
       {readyToCenter && <GeoLocationMapper location={location} />}
 
+      {/* <Rectangle bounds={[[39.9020, 22.5482], [39.9032, 22.5525]]} /> */}
+
       <GeoJSON
+        // Force re-render
+        key={state.selectedGuide}
         // pointToLayer={handlePointToLayer}
         onEachFeature={handleFeature}
-        data={geoJSON} />
+        data={ state.selectedGuide === "krania" ? kraniaGeoJSON : rapsaniGeoJSON} />
 
       {markers.map((marker) => (
         <Marker key={marker.id} position={marker.geocode} icon={customIcon}>

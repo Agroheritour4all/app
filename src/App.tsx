@@ -1,7 +1,7 @@
 // import logo from "./assets/AgroLogo.small.png"
 import './App.css'
 import MainMap from "./pages/MainMap"
-import { useState } from "react";
+import { useReducer, useState, createContext, type ActionDispatch } from "react";
 import { type Location } from "./useGeoLocation";
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next';
@@ -9,9 +9,30 @@ import Header from "./partials/Header";
 import Nav from "./partials/Nav";
 import Footer from "./partials/Footer";
 
+interface DefaultState {
+  state: {
+    selectedGuide: "krania" | "rapsani"
+  },
+  dispatch: ActionDispatch<[action: unknown]>
+}
+const defaultState: DefaultState = { state: { selectedGuide: "rapsani" }, dispatch: () => undefined };
+
+// eslint-disable-next-line
+export const Context = createContext<DefaultState>(defaultState);
+
 function App() {
 
   const { t, i18n } = useTranslation();
+
+  const [state, dispatch] = useReducer(function reducer(prevState, action) {
+
+    if (action.type === "SELECTED_GUIDE") {
+      return { ...prevState, selectedGuide: action.value };
+    }
+
+    return prevState;
+
+  }, defaultState.state);
 
   const currentLanguage = i18next.resolvedLanguage;
 
@@ -56,8 +77,7 @@ function App() {
   }
 
   return (
-    <>
-
+    <Context.Provider value={{ state, dispatch }}>
       <section id="app">
 
         <Header />
@@ -75,7 +95,7 @@ function App() {
           </div>
 
           <button
-            className="btn-white-sm !font-light !px-4"
+            className="btn-white-sm font-light! px-4!"
             id="lang-switcher"
             onClick={changeLanguage}>{currentLanguage === "el" ? "English" : "Ελληνικά"}
           </button>
@@ -84,7 +104,7 @@ function App() {
         <Footer />
 
       </section>
-    </>
+    </Context.Provider>
   )
 }
 

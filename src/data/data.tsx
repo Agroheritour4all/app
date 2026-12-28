@@ -258,7 +258,7 @@ const POIs: GeoJSON.Feature<GeoJSON.Point>[] = [
   },
 ];
 
-const geoJSON: GeoJSON.GeoJSON = {
+export const rapsaniGeoJSON: GeoJSON.GeoJSON = {
   "type": "FeatureCollection",
   "features": [
     {
@@ -275,4 +275,78 @@ const geoJSON: GeoJSON.GeoJSON = {
   ]
 }
 
-export default geoJSON;
+export const kraniaGeoJSON: GeoJSON.GeoJSON = {
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            22.5509395,
+            39.9094169
+          ],
+          [
+            22.5514116,
+            39.9089972
+          ],
+          [
+            22.5516798,
+            39.9085774
+          ],
+          [
+            22.5522163,
+            39.9083635
+          ],
+          [
+            22.5526776,
+            39.9080507
+          ],
+          [
+            22.5530746,
+            39.907631
+          ],
+          [
+            22.5537827,
+            39.9073265
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.5509181,
+          39.9094333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.5516262,
+          39.9086104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.553729,
+          39.9073512
+        ]
+      }
+    }
+  ]
+}
