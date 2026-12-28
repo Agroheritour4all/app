@@ -11,17 +11,25 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import i18next from 'i18next';
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
-type Selections = { label: ReactNode, value: string | null }[];
+type Selections = { label: ReactNode, value: string }[];
 
 function SelectGuide() {
 
   const guides = i18next.t('guides', { returnObjects: true }) as Selections;
+  const [selectedOption, setSelectedOption] = useState('rapsani');
 
   return (
-    <Select items={guides}>
-      <SelectTrigger className="w-full max-w-48">
+    <Select
+      items={guides}
+      value={selectedOption}
+      onValueChange={(value) => {
+        if (value) {
+          setSelectedOption(value);
+        }
+      }}>
+      <SelectTrigger className="max-w-48 font-bold data-placeholder:text-foreground bg-white">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -47,21 +55,23 @@ export default function Nav() {
   return (
     <nav id="navigation" className="">
 
-      <NavLink
-        to="/"
-        className={isMenuItemActive}
-      >
-        <button className="btn-white-sm">{t('home')}</button>
-      </NavLink>
+      <div className="flex gap-2">
+        <NavLink
+          to="/"
+          className={isMenuItemActive}
+        >
+          <button className="btn-white-sm">{t('home')}</button>
+        </NavLink>
+
+        <NavLink
+          to="/about"
+          className={isMenuItemActive}
+        >
+          <button className="btn-white-sm">{t('about')}</button>
+        </NavLink>
+      </div>
 
       <SelectGuide />
-
-      <NavLink
-        to="/about"
-        className={isMenuItemActive}
-      >
-        <button className="btn-white-sm">{t('about')}</button>
-      </NavLink>
 
     </nav>
   )

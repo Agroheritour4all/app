@@ -10,9 +10,8 @@ const resources = {
       welcome: 'Welcome to React and react-i18next',
       get_location: "Get Current Location",
       guides: [
-        { value: null, label: "Guides" },
-        { value: "krania", label: "Krania" },
-        { value: "rapsani", label: "Rapsani" },
+        { value: "krania", label: "Guide: Krania" },
+        { value: "rapsani", label: "Guide: Rapsani" },
       ],
       pages: {
         about: {
@@ -30,9 +29,8 @@ const resources = {
       welcome: 'Bienvenue à React et react-i18next',
       get_location: "Εύρεση της τοποθεσίας μου",
       guides: [
-        { value: null, label: "Διαδρομές" },
-        { value: "krania", label: "Κρανιά" },
-        { value: "rapsani", label: "Ραψάνη" },
+        { value: "krania", label: "Διαδρομή: Κρανιά" },
+        { value: "rapsani", label: "Διαδρομή: Ραψάνη" },
       ],
       pages: {
         about: {
