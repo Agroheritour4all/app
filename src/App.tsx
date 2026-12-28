@@ -11,13 +11,19 @@ import Footer from "./partials/Footer";
 
 function App() {
 
+  const { t, i18n } = useTranslation();
+
+  const currentLanguage = i18next.resolvedLanguage;
+
+  function changeLanguage() {
+    i18n.changeLanguage(currentLanguage === "el" ? "en" : "el");
+  }
+
   const [location, setLocation] = useState<Location>({
     loaded: false,
     coordinates: null,
     error: null
   });
-
-  const { t } = useTranslation();
 
   function getLocation() {
 
@@ -63,8 +69,16 @@ function App() {
         </main>
 
         {/* CONTROLS */}
-        <div id="location">
-          <button className="btn" id="get-location" onClick={getLocation}>{t('get_location')}</button>
+        <div id="controls" className="flex justify-between">
+          <div id="location">
+            <button className="btn" id="get-location" onClick={getLocation}>{t('get_location')}</button>
+          </div>
+
+          <button
+            className="btn-white-sm !font-light !px-4"
+            id="lang-switcher"
+            onClick={changeLanguage}>{currentLanguage === "el" ? "English" : "Ελληνικά"}
+          </button>
         </div>
 
         <Footer />

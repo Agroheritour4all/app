@@ -9,6 +9,7 @@ const resources = {
       about: "About",
       welcome: 'Welcome to React and react-i18next',
       get_location: "Get Current Location",
+      guides: "Guides",
       pages: {
         about: {
           title: "Agroheritour4all Olympus",
@@ -24,6 +25,7 @@ const resources = {
       about: "Ποιοι είμαστε",
       welcome: 'Bienvenue à React et react-i18next',
       get_location: "Εύρεση της τοποθεσίας μου",
+      guides: "Διαδρομές",
       pages: {
         about: {
           title: "Agroheritour4all Olympus",

@@ -158,18 +158,6 @@ h2 {
   }
 }
 
-/* DEBUGGING */
-main, .hero, #map-container, #attribution, #location {
-  /* outline: 1px solid white; */
-}
-
-/* MIDDLE */
-
-main {
-  flex-grow: 1;
-  padding: 1rem 2rem;
-}
-
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Inter Variable', sans-serif;
