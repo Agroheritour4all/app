@@ -173,6 +173,7 @@ export default function Map({ location }) {
       id="main-map-container"
       center={centerCoords}
       zoomControl={false}
+      // whenReady={()=> console.log("Ready...")}
       // Under test:
       // fullscreenControl={true}
       zoom={zoomLevel}>
