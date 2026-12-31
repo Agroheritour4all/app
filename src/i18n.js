@@ -6,6 +6,7 @@ const resources = {
   en: {
     translation: {
       home: "Home",
+      poi: "Point of Interest",
       about: "About",
       welcome: 'Welcome to React and react-i18next',
       get_location: "Get Current Location",
@@ -25,6 +26,7 @@ const resources = {
   el: {
     translation: {
       home: "Αρχική",
+      poi: "Σημείο ενδιαφέροντος",
       about: "Ποιοι είμαστε",
       welcome: 'Bienvenue à React et react-i18next',
       get_location: "Εύρεση της τοποθεσίας μου",

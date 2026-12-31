@@ -6,10 +6,12 @@ import useGeoLocation from "../useGeoLocation";
 import {
   CircleMarker,
   Icon,
+  Marker as LeafletMarker,
   // divIcon,
   // point, 
   type LatLngTuple
 } from "leaflet";
+import i18next from "i18next";
 import markerIcon from "../assets/marker-icon.png";
 import { rapsaniGeoJSON, kraniaGeoJSON } from "../data/data";
 import { useCallback, useRef, useContext } from "react";
@@ -88,6 +90,7 @@ const gmapsTiles = {
 
 const centerCoords: [number, number] = [39.9026, 22.5508];
 const zoomLevel = 14;
+const poiText = i18next.t('poi');
 
 // Based on: https://codesandbox.io/p/sandbox/react-leaflet-with-marker-cluster-8kb8b0
 export default function Map({ location }) {
@@ -133,7 +136,9 @@ export default function Map({ location }) {
   const handlePointToLayer = useCallback(function handlePointToLayerFn(feature, latlng) {
 
     const circleMarkerOptions = { radius: 10, color: "black", fillColor: "orange" };
-    return new CircleMarker(latlng, circleMarkerOptions);
+
+    return new LeafletMarker(latlng, { alt: `${poiText}: ${feature.properties.popupMsg}` });
+    // return new CircleMarker(latlng, circleMarkerOptions);
 
   }, []);
 
@@ -151,7 +156,7 @@ export default function Map({ location }) {
       <GeoJSON
         // Force re-render
         key={state.selectedGuide}
-        // pointToLayer={handlePointToLayer}
+        pointToLayer={handlePointToLayer}
         onEachFeature={handleFeature}
         data={ state.selectedGuide === "krania" ? kraniaGeoJSON : rapsaniGeoJSON} />
 
