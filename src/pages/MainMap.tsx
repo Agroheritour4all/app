@@ -172,6 +172,8 @@ export default function Map({ location }) {
   return (
     <MapContainer
       id="main-map-container"
+      // Remove logo for accessibility purposes
+      attributionControl={false}
       center={centerCoords}
       zoomControl={false}
       // whenReady={()=> console.log("Ready...")}
