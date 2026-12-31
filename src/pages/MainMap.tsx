@@ -14,7 +14,7 @@ import {
 import i18next from "i18next";
 import markerIcon from "../assets/marker-icon.png";
 import { rapsaniGeoJSON, kraniaGeoJSON } from "../data/data";
-import { useCallback, useRef, useContext } from "react";
+import { useCallback, useRef, useContext, useEffect } from "react";
 import { Context } from "../App";
 
 // create custom icon
@@ -91,6 +91,20 @@ const gmapsTiles = {
 const centerCoords: [number, number] = [39.9026, 22.5508];
 const zoomLevel = 14;
 const poiText = i18next.t('poi');
+const mapText = i18next.t('map');
+
+function AccessibleMap({ label }: { label: string }) {
+
+  const map = useMap();
+
+  useEffect(() => {
+    const container = map.getContainer();
+    container.setAttribute("role", "region");
+    container.setAttribute("aria-label", label);
+  }, [map, label]);
+
+  return null;
+}
 
 // Based on: https://codesandbox.io/p/sandbox/react-leaflet-with-marker-cluster-8kb8b0
 export default function Map({ location }) {
@@ -101,7 +115,7 @@ export default function Map({ location }) {
   const readyToCenter = location.coordinates && location.loaded;
   const currentAudio = useRef<null | HTMLAudioElement>(null);
   const { state } = useContext(Context);
-  
+
   const handleFeature = useCallback(function handleFeatureFn(feature, layer) {
 
     const { popupMsg } = feature.properties;
@@ -143,7 +157,12 @@ export default function Map({ location }) {
   }, []);
 
   return (
-    <MapContainer center={centerCoords} zoom={zoomLevel}>
+    <MapContainer
+      id="main-map-container"
+      center={centerCoords}
+      zoom={zoomLevel}>
+
+      <AccessibleMap label="Βασικός χάρτης" />
 
       <TileLayer {...osmTiles} />
       {/* <TileLayer { ...gmapsTiles }/> */}
@@ -158,7 +177,7 @@ export default function Map({ location }) {
         key={state.selectedGuide}
         pointToLayer={handlePointToLayer}
         onEachFeature={handleFeature}
-        data={ state.selectedGuide === "krania" ? kraniaGeoJSON : rapsaniGeoJSON} />
+        data={state.selectedGuide === "krania" ? kraniaGeoJSON : rapsaniGeoJSON} />
 
       {/* {markers.map((marker) => (
         <Marker 
