@@ -6,6 +6,8 @@ const resources = {
   en: {
     translation: {
       home: "Home",
+      map: "Map",
+      skipToMap: "Skip to Map",
       poi: "Point of Interest",
       about: "About",
       welcome: 'Welcome to React and react-i18next',
@@ -26,6 +28,8 @@ const resources = {
   el: {
     translation: {
       home: "Αρχική",
+      map: "Χάρτης",
+      skipToMap: "Skip to Map",
       poi: "Σημείο ενδιαφέροντος",
       about: "Ποιοι είμαστε",
       welcome: 'Bienvenue à React et react-i18next',
