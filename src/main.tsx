@@ -5,6 +5,8 @@ import App from './App.tsx'
 import About from "./pages/About.tsx"
 import './i18n';
 import { BrowserRouter, Routes, Route } from "react-router";
+import "leaflet-fullscreen/dist/Leaflet.fullscreen.min.js"
+import "leaflet-fullscreen/dist/leaflet.fullscreen.css"
 
 // PWA (Manual) ❌ DISABLED
 // eslint-disable-next-line

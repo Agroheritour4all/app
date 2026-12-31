@@ -1,6 +1,6 @@
 import "./MainMap.css";
 import "leaflet/dist/leaflet.css";
-import { MapContainer, TileLayer, Marker, Popup, useMap, GeoJSON, Rectangle } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap, GeoJSON, Rectangle, ZoomControl } from "react-leaflet";
 // import MarkerClusterGroup from "react-leaflet-cluster";
 import useGeoLocation from "../useGeoLocation";
 import {
@@ -16,6 +16,18 @@ import markerIcon from "../assets/marker-icon.png";
 import { rapsaniGeoJSON, kraniaGeoJSON } from "../data/data";
 import { useCallback, useRef, useContext, useEffect } from "react";
 import { Context } from "../App";
+
+// https://github.com/Leaflet/Leaflet.Translations/blob/main/locales/el.js
+const el = {
+  'Map': 'Χάρτης',
+  'Marker': 'Σημάδι',
+  'Zoom in': 'Μεγέθυνση',
+  'Zoom out': 'Σμίκρυνση',
+  'Layers': 'Στρώματα',
+  'Enter fullscreen': 'Ενεργοποίηση πλήρους οθόνης',
+  'Exit fullscreen': 'Απενεργοποίηση πλήρους οθόνης',
+  'Close popup': 'Κλείσιμο αναδυόμενου παραθύρου'
+};
 
 // create custom icon
 const customIcon = new Icon({
@@ -160,9 +172,18 @@ export default function Map({ location }) {
     <MapContainer
       id="main-map-container"
       center={centerCoords}
+      zoomControl={false}
+      // Under test:
+      // fullscreenControl={true}
       zoom={zoomLevel}>
 
       <AccessibleMap label="Βασικός χάρτης" />
+
+      <ZoomControl
+        zoomInTitle="Μεγέθυνση"
+        zoomOutTitle="Σμίκρυνση"
+        position="topleft"
+      />
 
       <TileLayer {...osmTiles} />
       {/* <TileLayer { ...gmapsTiles }/> */}
