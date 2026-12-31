@@ -155,11 +155,15 @@ export default function Map({ location }) {
         onEachFeature={handleFeature}
         data={ state.selectedGuide === "krania" ? kraniaGeoJSON : rapsaniGeoJSON} />
 
-      {markers.map((marker) => (
-        <Marker key={marker.id} position={marker.geocode} icon={customIcon}>
+      {/* {markers.map((marker) => (
+        <Marker 
+          key={marker.id} 
+          alt={marker.popUp} 
+          position={marker.geocode} 
+          icon={customIcon}>
           <Popup>{marker.popUp}</Popup>
         </Marker>
-      ))}
+      ))} */}
 
     </MapContainer>
   );
