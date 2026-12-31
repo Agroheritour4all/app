@@ -78,6 +78,15 @@ function App() {
 
   return (
     <Context.Provider value={{ state, dispatch }}>
+
+      {/* Skip Link */}
+      <a
+        id="skip-to-map"
+        href="#main-map-container"
+        aria-label="Skip to map">
+        Skip to map
+      </a>
+
       <section id="app">
 
         <Header />

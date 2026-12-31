@@ -31,3 +31,13 @@ main {
   /* padding-right: 1rem; */
 }
 
+#skip-to-map {
+  position: absolute;
+  left: 0;
+  padding: 0.5rem 1.5rem;
+  background: #ffffffaa;
+}
+#skip-to-map:not(:focus) {
+  position: absolute;
+  left: -10000px;
+}
