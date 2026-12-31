@@ -163,6 +163,7 @@ export default function Map({ location }) {
 
     const circleMarkerOptions = { radius: 10, color: "black", fillColor: "orange" };
 
+    // https://leafletjs.com/examples/accessibility/
     return new LeafletMarker(latlng, { alt: `${poiText}: ${feature.properties.popupMsg}` });
     // return new CircleMarker(latlng, circleMarkerOptions);
 
